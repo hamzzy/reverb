@@ -1,0 +1,45 @@
+name: Rust CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Install Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      
+      - name: Cache cargo registry
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/registry
+          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
+      
+      - name: Run tests
+        run: |
+          cd api-gateway && cargo test --verbose
+          cd ../orchestrator && cargo test --verbose
+      
+      - name: Run clippy
+        run: |
+          cd api-gateway && cargo clippy -- -D warnings
+          cd ../orchestrator && cargo clippy -- -D warnings
+      
+      - name: Check formatting
+        run: |
+          cd api-gateway && cargo fmt -- --check
+          cd ../orchestrator && cargo fmt -- --check
+      
+      - name: Run benchmarks
+        run: |
+          cd api-gateway && cargo bench --no-run
+          cd ../orchestrator && cargo bench --no-run

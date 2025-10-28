@@ -1,0 +1,36 @@
+groups:
+- name: agentic_search_alerts
+  interval: 30s
+  rules:
+  - alert: HighLatency
+    expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 0.2
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High P95 latency detected"
+      description: "P95 latency is {{ $value }}s, above 200ms threshold"
+
+  - alert: LowCacheHitRate
+    expr: rate(cache_hits_total[5m]) / rate(cache_requests_total[5m]) < 0.5
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Cache hit rate below 50%"
+
+  - alert: HighLLMErrorRate
+    expr: rate(llm_requests_failed_total[5m]) / rate(llm_requests_total[5m]) > 0.05
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "LLM service error rate above 5%"
+
+  - alert: GPUMemoryHigh
+    expr: nvidia_gpu_memory_used_bytes / nvidia_gpu_memory_total_bytes > 0.95
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "GPU memory usage above 95%"

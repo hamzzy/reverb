@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agentic-search-config
+  namespace: agentic-search
+data:
+  ORCHESTRATOR_URL: "http://orchestrator:8080"
+  REDIS_URL: "redis://redis-cluster:6379"
+  ELASTICSEARCH_URL: "http://elasticsearch:9200"
+  LLM_SERVICE_URL: "http://llm-service:8000"
+  MAX_ITERATIONS: "3"
+  QUALITY_THRESHOLD: "0.8"
