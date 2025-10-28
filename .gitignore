@@ -4,6 +4,8 @@
 Cargo.lock
 *.pdb
 
+
+api-gateway/target/
 # Python
 __pycache__/
 *.py[cod]

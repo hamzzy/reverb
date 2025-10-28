@@ -2,16 +2,16 @@
 name = "api-gateway"
 version = "0.1.0"
 edition = "2021"
-authors = ["Agentic Search Team"]
-description = "API Gateway service for Elasticsearch compatibility layer"
+authors = ["Ibrahim Hamzat , hamat.ibrahim3@gmail.com"]
+description = "Production-grade API Gateway for Agentic Search System"
 license = "MIT"
 
 [dependencies]
 # Web framework
 axum = "0.7"
 tokio = { version = "1", features = ["full"] }
-tower = "0.4"
-tower-http = { version = "0.5", features = ["trace", "cors", "compression"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["trace", "cors"] }
 
 # Serialization
 serde = { version = "1", features = ["derive"] }
@@ -22,33 +22,41 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
 opentelemetry = "0.21"
 opentelemetry-jaeger = "0.20"
+tracing-opentelemetry = "0.21"
 
-# Database and caching
+# HTTP client
+reqwest = { version = "0.11", features = ["json"] }
+
+# Redis client
 redis = { version = "0.24", features = ["tokio-comp", "cluster"] }
 
 # Authentication
 jsonwebtoken = "9"
+
+# Utilities
 uuid = { version = "1", features = ["v4", "serde"] }
+anyhow = "1"
+thiserror = "1"
+chrono = { version = "0.4", features = ["serde"] }
 
 # Metrics
 metrics = "0.21"
 metrics-exporter-prometheus = "0.13"
 
-# HTTP client
-reqwest = { version = "0.11", features = ["json"] }
+# Rate limiting
+governor = "0.6"
 
 # Configuration
 config = "0.14"
-anyhow = "1"
-thiserror = "1"
 
-# Rate limiting
-governor = "0.6"
+# API Documentation
+utoipa = { version = "4", features = ["axum_extras", "chrono", "uuid"] }
+utoipa-swagger-ui = { version = "6", features = ["axum"] }
 
 [dev-dependencies]
 criterion = "0.5"
 tokio-test = "0.4"
 
 [[bench]]
-name = "search_benchmark"
+name = "search_bench"
 harness = false
